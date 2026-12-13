@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pelita Tide — the night ferry fisher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background:#0b1622; color:#f3e9d2; font-family: Georgia, 'Times New Roman', serif;
+         display:flex; flex-direction:column; align-items:center; min-height:100vh; }
+  header { width:1280px; max-width:98vw; display:flex; justify-content:space-between;
+           align-items:baseline; padding:10px 4px 6px; }
+  h1 { font-size:30px; letter-spacing:2px; color:#ffd98a; }
+  h1 small { font-size:14px; color:#b9c9d6; letter-spacing:0; font-style:italic; }
+  #hud { font-size:16px; color:#ffe9bb; }
+  #hud b { color:#ffd98a; }
+  #wrap { position:relative; width:1280px; max-width:98vw; }
+  canvas { width:100%; display:block; border:3px solid #6b4f2a; border-radius:10px;
+           background:#123; box-shadow:0 18px 50px rgba(0,0,0,.55); }
+  #panel { position:absolute; top:14px; right:14px; width:300px; max-height:92%;
+           overflow:auto; background:rgba(20,26,18,.92); border:2px solid #a07c3f;
+           border-radius:10px; padding:14px 16px; display:none; }
+  #panel h2 { color:#ffd98a; font-size:20px; margin-bottom:8px; }
+  #panel p, #panel li { font-size:14px; line-height:1.45; }
+  #panel ul { padding-left:18px; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:6px 0;
+         border-bottom:1px dotted #7a6438; font-size:14px; }
+  button { background:#8a5a24; color:#fff3d6; border:1px solid #d9a84e; border-radius:6px;
+           padding:4px 10px; font-family:inherit; cursor:pointer; font-size:13px; }
+  button:hover { background:#a8702e; }
+  button:disabled { opacity:.45; cursor:default; }
+  #bar { width:1280px; max-width:98vw; display:flex; gap:8px; padding:10px 4px;
+         align-items:center; flex-wrap:wrap; }
+  #msg { flex:1; font-style:italic; color:#cfe0ea; font-size:16px; min-height:22px; }
+  kbd { background:#24344a; border:1px solid #5a7396; border-radius:4px; padding:0 6px;
+        font-family:inherit; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏮 PELITA TIDE <small>the night ferry fisher · est. 1897</small></h1>
+  <div id="hud"></div>
+</header>
+<div id="wrap">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div id="panel"></div>
+</div>
+<div id="bar">
+  <span id="msg">Hold <kbd>Space</kbd> or mouse to charge the cast, release to throw.</span>
+  <button id="b-log">📖 Logbook (L)</button>
+  <button id="b-shop">🧺 Market &amp; shop (M)</button>
+  <button id="b-quest">✉️ Quests (Q)</button>
+  <button id="b-sound">🔊 Sound</button>
+  <button id="b-help">? Help (H)</button>
+  <button id="b-new">↺ New day</button>
+</div>
+<script src="src/data.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
